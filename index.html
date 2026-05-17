@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Presensi Guru SMP Kartika XVII</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:28px;
+  padding:30px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.3);
+  animation:fadeIn 0.8s ease;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  color:white;
+  font-size:24px;
+  font-weight:700;
+  line-height:1.4;
+}
+
+.header p{
+  color:#cbd5e1;
+  margin-top:10px;
+  font-size:14px;
+}
+
+.search-box{
+  margin-bottom:20px;
+}
+
+.search-box input{
+  width:100%;
+  padding:14px 18px;
+  border:none;
+  border-radius:14px;
+  background:rgba(255,255,255,0.12);
+  color:white;
+  outline:none;
+  font-size:14px;
+}
+
+.search-box input::placeholder{
+  color:#cbd5e1;
+}
+
+.guru-list{
+  max-height:450px;
+  overflow-y:auto;
+  padding-right:5px;
+}
+
+.guru-list::-webkit-scrollbar{
+  width:6px;
+}
+
+.guru-list::-webkit-scrollbar-thumb{
+  background:#64748b;
+  border-radius:20px;
+}
+
+.btn{
+  width:100%;
+  border:none;
+  padding:15px;
+  margin-bottom:12px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.12);
+  color:white;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  background:#2563eb;
+  box-shadow:0 5px 15px rgba(37,99,235,0.4);
+}
+
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.popup-box{
+  width:100%;
+  max-width:350px;
+  background:white;
+  border-radius:24px;
+  padding:30px;
+  text-align:center;
+  animation:zoomIn 0.3s ease;
+}
+
+.popup-box h2{
+  color:#0f172a;
+  margin-bottom:15px;
+}
+
+.popup-box p{
+  color:#475569;
+  line-height:1.6;
+}
+
+.confirm-btn{
+  width:100%;
+  border:none;
+  padding:14px;
+  border-radius:14px;
+  margin-top:20px;
+  background:#2563eb;
+  color:white;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.confirm-btn:hover{
+  background:#1d4ed8;
+}
+
+.cancel-btn{
+  width:100%;
+  border:none;
+  padding:14px;
+  border-radius:14px;
+  margin-top:10px;
+  background:#ef4444;
+  color:white;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.success{
+  margin-top:18px;
+  color:#16a34a;
+  font-weight:600;
+  font-size:17px;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes zoomIn{
+  from{
+    opacity:0;
+    transform:scale(0.8);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h1>
+    Selamat Datang di<br>
+    Presensi Online Guru dan Staf<br>
+    SMP KARTIKA XVII
+  </h1>
+
+  <p>
+    Silakan pilih nama untuk melakukan absensi
+  </p>
+</div>
+
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="Cari nama guru...">
+</div>
+
+<div class="guru-list" id="guruList">
+
+<button class="btn" onclick="pilihNama('Duausti')">Duausti</button>
+<button class="btn" onclick="pilihNama('Mega Pradianti')">Mega Pradianti</button>
+<button class="btn" onclick="pilihNama('Weni Gustiani')">Weni Gustiani</button>
+<button class="btn" onclick="pilihNama('Zulaiha')">Zulaiha</button>
+<button class="btn" onclick="pilihNama('Dewi Sartika')">Dewi Sartika</button>
+<button class="btn" onclick="pilihNama('Suharti')">Suharti</button>
+<button class="btn" onclick="pilihNama('Faisal Kusuma Atmaja')">Faisal Kusuma Atmaja</button>
+<button class="btn" onclick="pilihNama('Ester Friska Claudia')">Ester Friska Claudia</button>
+<button class="btn" onclick="pilihNama('Sartika')">Sartika</button>
+<button class="btn" onclick="pilihNama('Yunny Dewi Puspita Anggraini')">Yunny Dewi Puspita Anggraini</button>
+<button class="btn" onclick="pilihNama('Ulan Damayanti')">Ulan Damayanti</button>
+<button class="btn" onclick="pilihNama('Lisa Fitri')">Lisa Fitri</button>
+<button class="btn" onclick="pilihNama('Irma Suryani')">Irma Suryani</button>
+<button class="btn" onclick="pilihNama('Briliani Azmi Santoso')">Briliani Azmi Santoso</button>
+<button class="btn" onclick="pilihNama('Ongki Faula')">Ongki Faula</button>
+<button class="btn" onclick="pilihNama('Hafiz Nugraha')">Hafiz Nugraha</button>
+
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2>Konfirmasi Absensi</h2>
+
+<p id="namaGuru"></p>
+
+<button class="confirm-btn" onclick="kirimAbsen()">
+Absen Sekarang
+</button>
+
+<button class="cancel-btn" onclick="tutupPopup()">
+Batal
+</button>
+
+<div class="success" id="successMsg"></div>
+
+</div>
+</div>
+
+<script>
+
+let selectedNama = "";
+
+function pilihNama(nama){
+
+selectedNama = nama;
+
+const popup = document.getElementById("popup");
+popup.style.display = "flex";
+
+const namaGuru = document.getElementById("namaGuru");
+
+namaGuru.innerHTML =
+"Lakukan absensi sekarang atas nama <b>" + nama + "</b>?";
+
+}
+
+function tutupPopup(){
+
+const popup = document.getElementById("popup");
+popup.style.display = "none";
+
+}
+
+function kirimAbsen(){
+
+fetch("https://script.google.com/macros/s/AKfycbwZk1rJn2cdLs6GyoG42cu8k5nFH2fvlSzAbd79ocX5yylMsv18uid9RPdmfCrfHwZM/exec", {
+
+method:"POST",
+
+body:JSON.stringify({
+nama:selectedNama
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const successMsg = document.getElementById("successMsg");
+
+successMsg.innerHTML = "✅ Absensi Berhasil";
+
+setTimeout(()=>{
+
+successMsg.innerHTML = "";
+
+document.getElementById("popup")
+.style.display = "none";
+
+},2000);
+
+});
+
+}
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function(){
+
+const filter = searchInput.value.toLowerCase();
+
+const buttons = document.querySelectorAll(".guru-list .btn");
+
+buttons.forEach(button => {
+
+const text = button.textContent.toLowerCase();
+
+if(text.includes(filter)){
+button.style.display = "block";
+}else{
+button.style.display = "none";
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
+```
